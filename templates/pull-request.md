@@ -1,3 +1,12 @@
+# Pull Request Template
+
+> Paste this into your pull request description, or drop it into your project as
+> `.github/PULL_REQUEST_TEMPLATE.md` if you want it applied automatically.
+>
+> Reviewers work from [CODE-REVIEW.md](../CODE-REVIEW.md).
+
+---
+
 ## What does this change?
 
 <!-- One or two sentences. If it changes what someone can do, say who and what. -->

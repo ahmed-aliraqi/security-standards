@@ -156,7 +156,7 @@ Each document has a matching example page — configuration, code, and the tests
 | [templates/security-exception.md](templates/security-exception.md) | Requesting a time-bound deviation |
 | [templates/incident-report.md](templates/incident-report.md) | Recording an incident as it unfolds |
 | [templates/postmortem.md](templates/postmortem.md) | Blameless review afterwards |
-| [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) | The security section of a pull request |
+| [templates/pull-request.md](templates/pull-request.md) | The security section of a pull request |
 
 ---
 
@@ -170,9 +170,8 @@ Each document has a matching example page — configuration, code, and the tests
 ├── OWASP-TOP10.md              Coverage mapping
 ├── CWE-MAPPING.md              Weakness mapping
 ├── examples/                   One worked example per document
-├── templates/                  Threat model, exception, incident, postmortem
-├── assets/                     Diagrams (Mermaid preferred — see assets/README.md)
-└── .github/                    PR template, issue templates, CI, CODEOWNERS
+├── templates/                  Pull request, threat model, exception, incident, postmortem
+└── assets/                     Diagrams (Mermaid preferred — see assets/README.md)
 ```
 
 Every domain document follows the same shape: a short introduction, **Purpose**, **Scope**, the requirements grouped by topic, a **Verification** table, and a link to its example page.
@@ -212,7 +211,7 @@ Identifiers such as `AUTH-005` are stable and never reused, so you can cite them
 
 2. Threat model the system with [templates/threat-model.md](templates/threat-model.md) before you build.
 3. Copy the pipeline from [examples/dependency-management.md](examples/dependency-management.md) — SAST, dependency audit, secret scanning, container scanning.
-4. Adopt [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) and [CODE-REVIEW.md](CODE-REVIEW.md) for reviews.
+4. Adopt [templates/pull-request.md](templates/pull-request.md) and [CODE-REVIEW.md](CODE-REVIEW.md) for reviews.
 5. Work through [PRODUCTION-READINESS.md](PRODUCTION-READINESS.md) before the first production deployment.
 
 Adopting everything at once is unrealistic for an existing codebase. A workable order: secrets and dependencies first (cheap, high value), then authentication and access control, then headers and transport, then logging and monitoring.

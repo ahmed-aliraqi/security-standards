@@ -39,7 +39,7 @@ Review is where most security defects are cheapest to catch — after the author
 
 Every pull request. The depth scales with what the change touches.
 
-- **Related:** [SDLC.md](SDLC.md) · [SECURITY-STANDARD.md](SECURITY-STANDARD.md) · [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md)
+- **Related:** [SDLC.md](SDLC.md) · [SECURITY-STANDARD.md](SECURITY-STANDARD.md) · [templates/pull-request.md](templates/pull-request.md)
 
 ---
 
