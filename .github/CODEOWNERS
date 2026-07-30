@@ -19,8 +19,5 @@
 # Examples carry runnable code; correctness matters as much as prose
 /examples/                      @ahmed-aliraqi
 
-# Pipeline definitions are part of the security gate (DEP-170)
-/.github/workflows/             @ahmed-aliraqi
-
 # As the project grows, replace the account with teams — for example:
 #   /ENCRYPTION.md              @{org}/security

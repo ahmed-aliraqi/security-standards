@@ -48,7 +48,83 @@ git clone https://github.com/ahmed-aliraqi/security-standards.git
 cd security-standards
 ```
 
-There is nothing to build. The CI in [.github/workflows/docs.yml](.github/workflows/docs.yml) checks that every relative link and anchor resolves, that requirement identifiers are unique and every cited identifier exists, and that no secrets have crept into the examples. Run those checks locally before opening a pull request if you have changed links or identifiers.
+There is nothing to build — the repository is documentation. Before opening a pull request that changes links or requirement identifiers, run the two checks below.
+
+**Links and anchors resolve**
+
+```bash
+python3 - <<'CHECK'
+import re, pathlib, sys, urllib.parse
+
+def anchors(text):
+    found = set()
+    for line in text.splitlines():
+        m = re.match(r'#{1,6}\s+(.*)', line)
+        if m:
+            slug = re.sub(r'[`*_\[\]()]', '', m.group(1).strip().lower())
+            found.add(re.sub(r'\s', '-', re.sub(r'[^\w\s-]', '', slug).strip()))
+    return found
+
+files = {p: p.read_text() for p in pathlib.Path('.').rglob('*.md') if '.git' not in p.parts}
+amap, failures = {p: anchors(t) for p, t in files.items()}, []
+
+for path, text in files.items():
+    for _, target in re.findall(r'\[([^\]]*)\]\(([^)]+)\)', text):
+        if target.startswith(('http://', 'https://', 'mailto:')):
+            continue
+        file_part, _, anchor = target.partition('#')
+        if file_part:
+            resolved = (path.parent / urllib.parse.unquote(file_part)).resolve()
+            if not resolved.exists():
+                failures.append(f'{path}: missing file -> {target}')
+                continue
+            key = pathlib.Path(resolved).relative_to(pathlib.Path('.').resolve())
+        else:
+            key = path
+        if anchor and key in amap and anchor not in amap[key]:
+            failures.append(f'{path}: missing anchor -> {target}')
+
+print('\n'.join(sorted(set(failures))) or f'{len(files)} files, all links resolve')
+sys.exit(1 if failures else 0)
+CHECK
+```
+
+**Requirement identifiers are unique, and every cited identifier exists**
+
+```bash
+python3 - <<'CHECK'
+import re, pathlib, sys
+from collections import Counter
+
+defined = Counter()
+for path in pathlib.Path('.').glob('*.md'):
+    if path.name == 'README.md':          # illustrative examples, not definitions
+        continue
+    text = path.read_text()
+    for match in re.findall(r'^- `([A-Z]+-\d{3})`', text, re.M):
+        defined[match] += 1
+    for match in re.findall(r'^\| `(STD-\d{3})` \|', text, re.M):
+        defined[match] += 1               # the principles are defined in a table
+
+duplicates = sorted(r for r, c in defined.items() if c > 1)
+
+cited = set()
+for path in pathlib.Path('.').rglob('*.md'):
+    if '.git' not in path.parts:
+        cited.update(re.findall(r'`([A-Z]+-\d{3})`', path.read_text()))
+unknown = sorted(c for c in cited if c not in defined)
+
+print('duplicates:', duplicates or 'none')
+print('cited but undefined:', unknown or 'none')
+sys.exit(1 if duplicates or unknown else 0)
+CHECK
+```
+
+Also run a secret scan if you have touched an example — the samples deliberately look like credentials, and they must stay obviously fake:
+
+```bash
+gitleaks detect --no-git --redact
+```
 
 ## Ways to help
 

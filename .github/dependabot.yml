@@ -1,10 +1,14 @@
-# Keeps the pinned action SHAs in this repository current (DEPS-070, DEPS-111)
+# This repository ships documentation, not dependencies, so there is nothing to
+# update automatically today. The block below becomes useful if CI workflows are
+# added later — it keeps pinned action SHAs current (DEPS-070, DEPS-111).
+#
+# version: 2
+# updates:
+#   - package-ecosystem: github-actions
+#     directory: /
+#     schedule:
+#       interval: weekly
+#     commit-message:
+#       prefix: "chore(actions)"
 version: 2
-updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "chore(actions)"
+updates: []

@@ -31,7 +31,6 @@ A practical, technology-agnostic security standard for building and running soft
 
 Every document states what MUST, SHOULD, and MUST NOT happen, gives each requirement a stable identifier, maps it to OWASP and CWE, and ends with a table describing how to verify it. Implementation examples cover Laravel, Nginx, Docker, and GitHub Actions.
 
-[![Docs](https://github.com/ahmed-aliraqi/security-standards/actions/workflows/docs.yml/badge.svg)](https://github.com/ahmed-aliraqi/security-standards/actions/workflows/docs.yml)
 [![Standard: OWASP-aligned](https://img.shields.io/badge/aligned-OWASP%20Top%2010%20%7C%20ASVS-blue)](OWASP-TOP10.md)
 [![RFC 2119](https://img.shields.io/badge/language-RFC%202119-informational)](SECURITY-STANDARD.md#rfc-2119-keywords)
 [![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-green)](LICENSE)
