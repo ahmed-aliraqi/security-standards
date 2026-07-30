@@ -1,0 +1,12 @@
+{
+  "config": {
+    "default": true,
+    "MD013": false,   // line length — tables and code samples exceed any sensible limit
+    "MD024": false,   // duplicate headings — "Tests", "Verification" repeat by design
+    "MD033": false,   // inline HTML — the navigation block uses <details>
+    "MD041": false,   // first line in file — nav follows the H1
+    "MD046": { "style": "fenced" }
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules"]
+}

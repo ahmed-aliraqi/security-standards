@@ -1,0 +1,26 @@
+# Every change gets a review (REV-001)
+*                               @ahmed-aliraqi
+
+# Normative requirements — changes here need a security-focused review (REV-002)
+/SECURITY-STANDARD.md           @ahmed-aliraqi
+/AUTHENTICATION.md              @ahmed-aliraqi
+/AUTHORIZATION.md               @ahmed-aliraqi
+/SESSION-MANAGEMENT.md          @ahmed-aliraqi
+/PASSWORD-POLICY.md             @ahmed-aliraqi
+/ENCRYPTION.md                  @ahmed-aliraqi
+/SECRETS-MANAGEMENT.md          @ahmed-aliraqi
+/API-SECURITY.md                @ahmed-aliraqi
+
+# Reference mappings must stay in step with the requirements they cite
+/OWASP-TOP10.md                 @ahmed-aliraqi
+/CWE-MAPPING.md                 @ahmed-aliraqi
+/COMPLIANCE.md                  @ahmed-aliraqi
+
+# Examples carry runnable code; correctness matters as much as prose
+/examples/                      @ahmed-aliraqi
+
+# Pipeline definitions are part of the security gate (DEP-170)
+/.github/workflows/             @ahmed-aliraqi
+
+# As the project grows, replace the account with teams — for example:
+#   /ENCRYPTION.md              @{org}/security
